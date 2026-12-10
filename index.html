@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prêt Facile Mada</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f4fa;
+  margin: 0;
+  padding: 20px;
+  color: #202747;
+}
+.container {
+  max-width: 550px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #0001;
+}
+header {
+  background: #172747;
+  color: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+h1 { margin-top: 0; }
+label {
+  display: block;
+  margin-top: 25px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  margin-top: 12px;
+  accent-color: #5654c8;
+}
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  border: 2px solid #5654c8;
+  border-radius: 12px;
+}
+.result strong {
+  color: #5654c8;
+  font-size: 25px;
+}
+.notice {
+  background: #fff4d8;
+  padding: 14px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Prêt Facile Mada</h1>
+<p>Bienvenue sur notre simulateur financier.</p>
+</header>
+
+<h2>Simulateur de démonstration</h2>
+
+<label>Montant simulé:
+<span id="amountText">500 000 Ar</span>
+</label>
+<input type="range" id="amount"
+min="100000" max="5000000"
+step="50000" value="500000">
+
+<label>Durée:
+<span id="monthsText">12 mois</span>
+</label>
+<input type="range" id="months"
+min="6" max="60" value="12">
+
+<div class="result">
+<p>Mensualité indicative</p>
+<strong id="monthly">41 667 Ar</strong>
+</div>
+
+<div class="notice">
+<strong>Important:</strong> Cette plateforme est une démonstration éducative indépendante. Elle ne propose aucun crédit réel et ne collecte aucune information personnelle ou bancaire.
+</div>
+</div>
+
+<script>
+const amount = document.getElementById("amount");
+const months = document.getElementById("months");
+
+function update() {
+  const a = Number(amount.value);
+  const m = Number(months.value);
+  const format = n =>
+    Math.round(n).toLocaleString("fr-FR") + " Ar";
+
+  document.getElementById("amountText").textContent = format(a);
+  document.getElementById("monthsText").textContent = m + " mois";
+  document.getElementById("monthly").textContent = format(a / m);
+}
+
+amount.addEventListener("input", update);
+months.addEventListener("input", update);
+update();
+</script>
+</body>
+</html>
